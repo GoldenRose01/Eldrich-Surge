@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "N": "minecraft:nether_star",
+    "O": "minecraft:crying_obsidian"
+  },
+  "pattern": [
+    "ANA",
+    "OOO",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "eldrich-surge:fusion_altar"
+  }
+}

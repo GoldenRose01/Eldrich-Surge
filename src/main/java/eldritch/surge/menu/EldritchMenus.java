@@ -14,6 +14,12 @@ public final class EldritchMenus {
             new ExtendedMenuType<>(AdvancedEnchantmentMenu::new, BlockPos.STREAM_CODEC.cast())
     );
 
+    public static final MenuType<FusionAltarMenu> FUSION_ALTAR_MENU = Registry.register(
+            BuiltInRegistries.MENU,
+            EldritchSurge.id("fusion_altar"),
+            new ExtendedMenuType<>(FusionAltarMenu::new, BlockPos.STREAM_CODEC.cast())
+    );
+
     private EldritchMenus() {
     }
 

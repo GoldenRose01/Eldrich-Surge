@@ -15,6 +15,13 @@ public final class EldritchItems {
             new Item(new Item.Properties().setId(SPELL_BOOK_KEY))
     );
 
+    public static final ResourceKey<Item> RUNE_OF_ENCHANT_KEY = ResourceKey.create(Registries.ITEM, EldritchSurge.id("rune_of_enchant"));
+    public static final Item RUNE_OF_ENCHANT = Registry.register(
+            BuiltInRegistries.ITEM,
+            RUNE_OF_ENCHANT_KEY,
+            new Item(new Item.Properties().setId(RUNE_OF_ENCHANT_KEY))
+    );
+
     private EldritchItems() {
     }
 

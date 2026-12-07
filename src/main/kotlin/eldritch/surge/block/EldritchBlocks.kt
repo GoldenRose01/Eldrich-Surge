@@ -2,8 +2,10 @@ package eldritch.surge.block
 
 import eldritch.surge.EldritchSurge
 import eldritch.surge.menu.AdvancedEnchantmentMenu
+import eldritch.surge.menu.FusionAltarMenu
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider
 import net.fabricmc.fabric.api.`object`.builder.v1.block.entity.FabricBlockEntityType
+import net.fabricmc.fabric.api.`object`.builder.v1.block.entity.FabricBlockEntityTypeBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
@@ -22,6 +24,9 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.EnchantingTableBlock
+import net.minecraft.world.level.block.EntityBlock
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
@@ -58,6 +63,45 @@ object EldritchBlocks {
         ),
     )
 
+    @JvmField
+    val FUSION_ALTAR_BLOCK_KEY: ResourceKey<Block> =
+        ResourceKey.create(Registries.BLOCK, EldritchSurge.id("fusion_altar"))
+
+    @JvmField
+    val FUSION_ALTAR_ITEM_KEY: ResourceKey<Item> =
+        ResourceKey.create(Registries.ITEM, EldritchSurge.id("fusion_altar"))
+
+    @JvmField
+    val FUSION_ALTAR: Block = Registry.register(
+        BuiltInRegistries.BLOCK,
+        FUSION_ALTAR_BLOCK_KEY,
+        FusionAltarBlock(
+            BlockBehaviour.Properties
+                .ofFullCopy(Blocks.OBSIDIAN)
+                .noOcclusion()
+                .setId(FUSION_ALTAR_BLOCK_KEY),
+        ),
+    )
+
+    @JvmField
+    val FUSION_ALTAR_ITEM: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        FUSION_ALTAR_ITEM_KEY,
+        BlockItem(
+            FUSION_ALTAR,
+            Item.Properties()
+                .useBlockDescriptionPrefix()
+                .setId(FUSION_ALTAR_ITEM_KEY),
+        ),
+    )
+
+    @JvmField
+    val FUSION_ALTAR_BLOCK_ENTITY: BlockEntityType<FusionAltarBlockEntity> = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        EldritchSurge.id("fusion_altar"),
+        FabricBlockEntityTypeBuilder.create(::FusionAltarBlockEntity, FUSION_ALTAR).build(),
+    )
+
     @JvmStatic
     fun initialize() {
         val blockEntityTypeClass = sequenceOf(
@@ -90,6 +134,35 @@ object EldritchBlocks {
 
                 override fun createMenu(syncId: Int, inventory: Inventory, player: Player) =
                     AdvancedEnchantmentMenu(syncId, inventory, ContainerLevelAccess.create(level, pos))
+
+                override fun getScreenOpeningData(player: ServerPlayer): BlockPos = pos
+            }
+        }
+    }
+
+    private class FusionAltarBlock(properties: BlockBehaviour.Properties) : Block(properties), EntityBlock {
+        override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity =
+            FusionAltarBlockEntity(pos, state)
+
+        override fun useWithoutItem(
+            state: BlockState,
+            level: Level,
+            pos: BlockPos,
+            player: Player,
+            hitResult: BlockHitResult,
+        ): InteractionResult {
+            if (!level.isClientSide) {
+                player.openMenu(getMenuProvider(state, level, pos))
+            }
+            return InteractionResult.SUCCESS
+        }
+
+        override fun getMenuProvider(state: BlockState, level: Level, pos: BlockPos): MenuProvider {
+            return object : ExtendedMenuProvider<BlockPos> {
+                override fun getDisplayName(): Component = Component.translatable("block.eldrich-surge.fusion_altar")
+
+                override fun createMenu(syncId: Int, inventory: Inventory, player: Player) =
+                    FusionAltarMenu(syncId, inventory, ContainerLevelAccess.create(level, pos))
 
                 override fun getScreenOpeningData(player: ServerPlayer): BlockPos = pos
             }
