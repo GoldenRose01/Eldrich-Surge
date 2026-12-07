@@ -400,5 +400,9 @@
   "tooltip.eldrich-surge.enchantment.eldrich-surge.fisherman": "Garantisce che un pesce abbocchi sempre entro 5 secondi.",
   "enchantment.eldrich-surge.veinminer": "Veinminer",
   "tooltip.eldrich-surge.enchantment.eldrich-surge.veinminer": "Da accovacciato, rompe automaticamente tutti i minerali connessi della stessa vena (fino a 64 blocchi).",
+  "enchantment.eldrich-surge.critical_chance": "Colpo Critico",
+  "tooltip.eldrich-surge.enchantment.eldrich-surge.critical_chance": "Aumenta la probabilità di colpo critico del +4% per livello.",
+  "enchantment.eldrich-surge.critical_damage": "Impatto Critico",
+  "tooltip.eldrich-surge.enchantment.eldrich-surge.critical_damage": "Aumenta il danno dei colpi critici del +10% per livello.",
   "message.eldrich-surge.dodge": "Schivato!"
 }

@@ -400,5 +400,9 @@
   "tooltip.eldrich-surge.enchantment.eldrich-surge.fisherman": "Guarantees a fish bite within 5 seconds.",
   "enchantment.eldrich-surge.veinminer": "Veinminer",
   "tooltip.eldrich-surge.enchantment.eldrich-surge.veinminer": "While sneaking, mines all connected ores of the same vein (up to 64 blocks).",
+  "enchantment.eldrich-surge.critical_chance": "Critical Hit",
+  "tooltip.eldrich-surge.enchantment.eldrich-surge.critical_chance": "Increases chance to deal critical hits by +4% per level (multiplicative base).",
+  "enchantment.eldrich-surge.critical_damage": "Critical Impact",
+  "tooltip.eldrich-surge.enchantment.eldrich-surge.critical_damage": "Increases critical hit damage by +10% per level (multiplicative base).",
   "message.eldrich-surge.dodge": "Dodged!"
 }

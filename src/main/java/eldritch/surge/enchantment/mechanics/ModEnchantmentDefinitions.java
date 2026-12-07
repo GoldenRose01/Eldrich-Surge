@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 
 public final class ModEnchantmentDefinitions {
     public static final List<ModEnchantmentDefinition> ALL = List.of(
+            CriticalChanceEnchantment.DEFINITION,
+            CriticalDamageEnchantment.DEFINITION,
             AccuracyShotEnchantment.DEFINITION,
             FearEnchantment.DEFINITION,
             KineticProtectionEnchantment.DEFINITION,
