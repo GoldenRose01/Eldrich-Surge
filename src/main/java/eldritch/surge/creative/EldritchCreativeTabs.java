@@ -108,6 +108,8 @@ public final class EldritchCreativeTabs {
                         .icon(() -> new ItemStack(Items.ENCHANTED_BOOK))
                         .displayItems((parameters, output) -> {
                             output.accept(EldritchBlocks.ADVANCED_ENCHANTING_TABLE_ITEM);
+                            output.accept(EldritchBlocks.FUSION_ALTAR_ITEM);
+                            output.accept(EldritchItems.RUNE_OF_ENCHANT);
                             List<Holder.Reference<Enchantment>> enchantments = parameters.holders()
                                     .lookupOrThrow(Registries.ENCHANTMENT).listElements()
                                     .filter(EldritchCreativeTabs::belongsInExtra)

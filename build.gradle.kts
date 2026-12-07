@@ -34,6 +34,8 @@ if (minecraftVersion.startsWith("26.4")) {
 		filter { line: String ->
 			line.replace("new Slot(inputs, 0, 15, 40)", "new Slot(inputs, 0, 15, 40, Slot.Section.INPUT)")
 				.replace("new Slot(inputs, 1, 15, 76)", "new Slot(inputs, 1, 15, 76, Slot.Section.SECOND_INPUT)")
+				.replace("new Slot(slotsContainer, 0, 168, 58)", "new Slot(slotsContainer, 0, 168, 58, Slot.Section.INPUT)")
+				.replace("new Slot(slotsContainer, 1, 236, 46)", "new Slot(slotsContainer, 1, 236, 46, Slot.Section.SECOND_INPUT)")
 		}
 	}
 	sourceSets.main { java.setSrcDirs(listOf(snapshotSources)) }
@@ -70,7 +72,9 @@ if (minecraftVersion.startsWith("26.4")) {
 				.replace("GuiGraphicsExtractor graphics, CallbackInfo ci) {", "GuiGraphicsExtractor graphics, CallbackInfo ci) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();")
 				.replace("import net.minecraft.client.renderer.RenderPipelines;", "import net.minecraft.client.gui.GuiPipeline;")
 				.replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+				.replace("this.extractTooltip(graphics, mouseX, mouseY);", "")
 				.replace("MenuScreens.register(", "MenuScreens.register((net.minecraft.core.WritableRegistry) net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN, ")
+				.replace("BlockEntityRenderers.register(", "BlockEntityRenderers.register((net.minecraft.core.WritableRegistry) net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ")
 		}
 	}
 	sourceSets.named("client") { java.setSrcDirs(listOf(snapshotClientSources)) }

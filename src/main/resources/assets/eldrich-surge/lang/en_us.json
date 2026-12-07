@@ -29,6 +29,8 @@
   "config.eldrich-surge.world_editable": "Changes apply to the current world and are synchronized with its server.",
   "config.eldrich-surge.world_read_only": "Read only: join a world with operator permission level 2 or higher to edit its settings.",
   "block.eldrich-surge.advanced_enchanting_table": "Advanced Enchanting Table",
+  "block.eldrich-surge.fusion_altar": "Fusion Altar",
+  "item.eldrich-surge.rune_of_enchant": "Rune of Enchant",
   "item.eldrich-surge.spell_book": "Spell Book",
   "tooltip.eldrich-surge.book_tag.compatibility": "Compatibility:",
   "tooltip.eldrich-surge.book_tag.archery": "Bow and crossbow",

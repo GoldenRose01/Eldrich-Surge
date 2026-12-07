@@ -1,0 +1,2 @@
+[22:06:54] [main/INFO]: [STDERR]: java.lang.AssertionError: Missing mob head: minecraft:frostbite
+[22:06:54] [main/INFO]: [STDERR]: 	at eldritch.surge.network.BloodyMaryLootTest.main(BloodyMaryLootTest.java:51)

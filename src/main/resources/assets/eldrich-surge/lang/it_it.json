@@ -29,6 +29,8 @@
   "config.eldrich-surge.world_editable": "Le modifiche si applicano al mondo attuale e vengono sincronizzate con il server.",
   "config.eldrich-surge.world_read_only": "Sola lettura: entra in un mondo con permessi operatore di livello 2 o superiore per modificare le impostazioni.",
   "block.eldrich-surge.advanced_enchanting_table": "Tavolo degli Incantesimi Avanzato",
+  "block.eldrich-surge.fusion_altar": "Altare di Fusione",
+  "item.eldrich-surge.rune_of_enchant": "Runa dell'Incanto",
   "item.eldrich-surge.spell_book": "Libro degli Incantesimi",
   "tooltip.eldrich-surge.book_tag.compatibility": "Compatibilità:",
   "tooltip.eldrich-surge.book_tag.archery": "Arco e balestra",
