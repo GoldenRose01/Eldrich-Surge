@@ -19,15 +19,19 @@ import net.minecraft.world.level.storage.LevelResource;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnchantmentCapsConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -333,11 +337,26 @@ public final class EnchantmentCapsConfig {
         return itemId.getPath().equals(rule);
     }
 
+    /** Resolved EnchLib API methods; misses are cached too, so an absent method is looked up only once. */
+    private static final Map<String, Optional<Method>> ENCHLIB_METHODS = new ConcurrentHashMap<>();
+
+    private static Optional<Method> enchLibMethod(String method, Class<?>[] parameterTypes) {
+        return ENCHLIB_METHODS.computeIfAbsent(method + Arrays.toString(parameterTypes), key -> {
+            try {
+                Class<?> api = Class.forName("goldenrose01.enchlib.api.EnchantLibAPI");
+                return Optional.of(api.getMethod(method, parameterTypes));
+            } catch (ReflectiveOperationException | LinkageError ignored) {
+                return Optional.empty();
+            }
+        });
+    }
+
     private static Object callEnchLib(String method, Class<?>[] parameterTypes, Object... args) {
         if (!FabricLoader.getInstance().isModLoaded("enchlib")) return null;
+        Optional<Method> target = enchLibMethod(method, parameterTypes);
+        if (target.isEmpty()) return null;
         try {
-            Class<?> api = Class.forName("goldenrose01.enchlib.api.EnchantLibAPI");
-            return api.getMethod(method, parameterTypes).invoke(null, args);
+            return target.get().invoke(null, args);
         } catch (ReflectiveOperationException | LinkageError ignored) {
             return null;
         }
