@@ -12,7 +12,7 @@ public class FusionAltarScreen extends AbstractContainerScreen<FusionAltarMenu> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int left = (this.width - this.imageWidth) / 2;
         int top = (this.height - this.imageHeight) / 2;
         graphics.fill(left, top, left + this.imageWidth, top + this.imageHeight, 0xCC14101C);
@@ -23,8 +23,8 @@ public class FusionAltarScreen extends AbstractContainerScreen<FusionAltarMenu> 
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
-        this.extractTooltip(graphics, mouseX, mouseY);
+    public void extractContents(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        super.extractContents(graphics);
+        
     }
 }

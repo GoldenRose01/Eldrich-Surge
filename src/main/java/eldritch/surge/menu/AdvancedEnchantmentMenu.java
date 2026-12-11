@@ -42,8 +42,8 @@ public final class AdvancedEnchantmentMenu extends AbstractContainerMenu impleme
         super(EldritchMenus.ADVANCED_ENCHANTING_MENU, id);
         this.access = access;
         this.owner = inventory.player;
-        addSlot(new Slot(inputs, 0, 15, 40) { @Override public int getMaxStackSize() { return 1; } });
-        addSlot(new Slot(inputs, 1, 15, 76) {
+        addSlot(new Slot(inputs, 0, 15, 40, Slot.Section.INPUT) { @Override public int getMaxStackSize() { return 1; } });
+        addSlot(new Slot(inputs, 1, 15, 76, Slot.Section.SECOND_INPUT) {
             @Override public boolean mayPlace(ItemStack stack) { return isReagent(stack); }
             @Override public Identifier getNoItemIcon() { return Identifier.withDefaultNamespace("container/slot/amethyst_shard"); }
         });

@@ -25,13 +25,13 @@ public class FusionAltarMenu extends AbstractContainerMenu {
         super(EldritchMenus.FUSION_ALTAR_MENU, id);
         this.access = access;
 
-        addSlot(new Slot(slotsContainer, 0, 168, 58) {
+        addSlot(new Slot(slotsContainer, 0, 168, 58, Slot.Section.INPUT) {
             @Override
             public int getMaxStackSize() {
                 return 1;
             }
         });
-        addSlot(new Slot(slotsContainer, 1, 236, 46) {
+        addSlot(new Slot(slotsContainer, 1, 236, 46, Slot.Section.SECOND_INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(Items.NETHER_STAR);

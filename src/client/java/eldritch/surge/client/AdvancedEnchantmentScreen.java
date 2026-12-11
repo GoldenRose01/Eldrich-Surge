@@ -119,8 +119,8 @@ public final class AdvancedEnchantmentScreen extends AbstractContainerScreen<Adv
         for (int row = 0; row < rows.size(); row++) {
             Button button = rows.get(row);
             int index = offset + row;
-            button.visible = index < filtered.size();
-            if (!button.visible) continue;
+            button.setVisible(index < filtered.size());
+            if (!button.isVisible()) continue;
             int offer = filtered.get(index);
             var h = menu.enchantment(menu.offerId(offer));
             boolean selected = menu.offerId(offer) == selectedId;
@@ -161,7 +161,7 @@ public final class AdvancedEnchantmentScreen extends AbstractContainerScreen<Adv
         }
         return super.mouseScrolled(x, y, horizontal, vertical);
     }
-    @Override public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractContents(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xffc6c6c6);
         graphics.outline(leftPos, topPos, imageWidth, imageHeight, 0xff37313f);
         graphics.fill(leftPos + 46, topPos + 37, leftPos + 249, topPos + 111, 0xff37313f);
@@ -171,14 +171,14 @@ public final class AdvancedEnchantmentScreen extends AbstractContainerScreen<Adv
             graphics.horizontalLine(x - 1, x + 16, y - 1, 0xff373737);
             graphics.verticalLine(x - 1, y - 1, y + 16, 0xff373737);
         }
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
         for (int row = 0; row < rows.size(); row++) {
             int index = offset + row;
             if (index < filtered.size() && rows.get(row).isHovered()) details.show(menu.enchantment(menu.offerId(filtered.get(index))), leftPos + imageWidth + 6, topPos + 38, width, height);
         }
         details.render(graphics, mouseX, mouseY, width, height);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, title, 8, 6, 0xff40304f, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xff404040, false);
         graphics.text(font, String.valueOf(menu.targetLevel()), 120, 117, 0xff40304f, false);

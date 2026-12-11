@@ -11,14 +11,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class EnchantmentDetailsMixin {
-    @Shadow protected Slot hoveredSlot;
-    @Unique private Slot eldrichSurge$hovered() { return hoveredSlot; }
+    @Shadow protected abstract net.minecraft.client.gui.components.inventory.SlotWidget getHoveredSlot();
+    @Unique private Slot eldrichSurge$hovered() { return getHoveredSlot() == null ? null : getHoveredSlot().slot(); }
     @Shadow protected int leftPos;
     @Shadow protected int topPos;
     @Shadow protected int imageWidth;
     @Unique private final EnchantmentDetailsPanel eldrichSurge$details = new EnchantmentDetailsPanel();
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void eldrichSurge$details(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void eldrichSurge$details(GuiGraphicsExtractor graphics, CallbackInfo ci) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         var screen = (net.minecraft.client.gui.screens.Screen) (Object) this;
         if (screen == null) return;
         Slot hoveredSlot = eldrichSurge$hovered();
