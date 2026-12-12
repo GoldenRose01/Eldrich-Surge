@@ -9,6 +9,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
 public final class EldritchCommands {
@@ -27,40 +28,17 @@ public final class EldritchCommands {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, net.minecraft.commands.CommandBuildContext context, Commands.CommandSelection selection) {
-        var settingArg = Commands.argument("setting", StringArgument.word())
-                .suggests((ctx, builder) -> {
-                    builder.suggest("keep_loyalty_tridents");
-                    builder.suggest("sweeping_requires_enchantment");
-                    builder.suggest("lethal_poison");
-                    return builder.buildFuture();
-                });
+        var settingArg = Commands.argument("setting", StringArgument.word());
 
         var valueArg = Commands.argument("value", StringArgument.word())
-                .suggests((ctx, builder) -> {
-                    String setting = "";
-                    try {
-                        setting = StringArgument.getString(ctx, "setting").toLowerCase(java.util.Locale.ROOT);
-                    } catch (IllegalArgumentException ignored) {
-                    }
-                    if ("lethal_poison".equals(setting)) {
-                        builder.suggest("off");
-                        builder.suggest("player");
-                        builder.suggest("mob");
-                        builder.suggest("all");
-                    } else {
-                        builder.suggest("on");
-                        builder.suggest("off");
-                    }
-                    return builder.buildFuture();
-                })
                 .executes(EldritchCommands::executeSetting);
 
         var eldrichNode = dispatcher.register(Commands.literal("eldrich")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(settingArg.then(valueArg)));
 
         dispatcher.register(Commands.literal("eldritch")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .redirect(eldrichNode));
     }
 

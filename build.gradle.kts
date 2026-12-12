@@ -111,7 +111,7 @@ kotlin {
 
 java {
 	// Include sources in the build artifacts.
-	withSourcesJar()
+	// Sources jars are not produced: release folders contain only the mod jar.
 
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
