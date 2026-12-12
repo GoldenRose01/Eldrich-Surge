@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "minecraft:frostbite",
+      "required": false
+    },
+    {
       "id": "minecraft:goat",
       "required": false
     },

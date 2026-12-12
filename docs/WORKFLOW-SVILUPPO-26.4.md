@@ -59,7 +59,7 @@ cd ../Eldrich-Surge && ./gradlew build         # compila, esegue verify*, produc
 | `MenuScreens.register` | `(menuType, ctor)` | primo argomento `BuiltInClientRegistries.MENU_SCREEN` |
 | Visibilita bottoni | campo `visible` | `setVisible()/isVisible()` |
 | Slot sotto il mouse | campo `hoveredSlot` | `getHoveredSlot().slot()` |
-| Nuovo mob | - | `minecraft:frostbite` (serve una tabella in `bloody_mary/entities`) |
+| Nuovo mob | - | `minecraft:frostbite`: tabella in `bloody_mary/entities`, tag `undead` e `geographical/cold` (assegnazione EnchLib) |
 
 Prima queste modifiche erano filtri di testo nel `build.gradle.kts`; ora sono nel codice sorgente.
 
