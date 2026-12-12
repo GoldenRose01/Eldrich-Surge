@@ -5,7 +5,7 @@ import eldritch.surge.EldritchSurge;
 import eldritch.surge.enchantment.mechanics.SpellBookItems;
 import eldritch.surge.enchantment.mechanics.MobCategoryDamageMechanics;
 import eldritch.surge.menu.EnchantingReagentStorage;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
@@ -82,7 +82,7 @@ public abstract class EnchantmentMenuMixin {
 
     @Inject(method = "getEnchantmentList", at = @At("RETURN"), cancellable = true)
     private void eldritchSurge$filterByTable(
-            RegistryAccess registryAccess,
+            HolderGetter.Provider registryAccess,
             ItemStack stack,
             int slot,
             int level,
@@ -108,7 +108,7 @@ public abstract class EnchantmentMenuMixin {
         cir.setReturnValue(filtered);
     }
 
-    private static EnchantmentInstance replaceVanillaDamageEnchantments(RegistryAccess registryAccess, EnchantmentInstance instance) {
+    private static EnchantmentInstance replaceVanillaDamageEnchantments(HolderGetter.Provider registryAccess, EnchantmentInstance instance) {
         Identifier original = instance.enchantment().unwrapKey()
                 .map(key -> key.identifier())
                 .orElse(null);
