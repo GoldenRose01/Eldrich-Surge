@@ -1,13 +1,13 @@
 package eldritch.surge.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
 
@@ -27,7 +27,7 @@ public final class EldritchCommands {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, net.minecraft.commands.CommandBuildContext context, Commands.CommandSelection selection) {
-        var settingArg = Commands.argument("setting", StringArgumentType.word())
+        var settingArg = Commands.argument("setting", StringArgument.word())
                 .suggests((ctx, builder) -> {
                     builder.suggest("keep_loyalty_tridents");
                     builder.suggest("sweeping_requires_enchantment");
@@ -35,11 +35,11 @@ public final class EldritchCommands {
                     return builder.buildFuture();
                 });
 
-        var valueArg = Commands.argument("value", StringArgumentType.word())
+        var valueArg = Commands.argument("value", StringArgument.word())
                 .suggests((ctx, builder) -> {
                     String setting = "";
                     try {
-                        setting = StringArgumentType.getString(ctx, "setting").toLowerCase(java.util.Locale.ROOT);
+                        setting = StringArgument.getString(ctx, "setting").toLowerCase(java.util.Locale.ROOT);
                     } catch (IllegalArgumentException ignored) {
                     }
                     if ("lethal_poison".equals(setting)) {
@@ -65,8 +65,8 @@ public final class EldritchCommands {
     }
 
     private static int executeSetting(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        String setting = StringArgumentType.getString(context, "setting").toLowerCase(java.util.Locale.ROOT);
-        String rawValue = StringArgumentType.getString(context, "value").toLowerCase(java.util.Locale.ROOT);
+        String setting = StringArgument.getString(context, "setting").toLowerCase(java.util.Locale.ROOT);
+        String rawValue = StringArgument.getString(context, "value").toLowerCase(java.util.Locale.ROOT);
 
         if ("lethal_poison".equals(setting)) {
             String mode;
