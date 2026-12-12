@@ -52,10 +52,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -97,10 +93,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }

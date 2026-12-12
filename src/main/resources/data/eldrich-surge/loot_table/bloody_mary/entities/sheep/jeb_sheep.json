@@ -57,10 +57,6 @@
                 "entity": "this"
               }
             ]
-          },
-          {
-            "type": "minecraft:all_of",
-            "terms": []
           }
         ]
       }

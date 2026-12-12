@@ -37,16 +37,7 @@
                 "minecraft:item_name": "Toast Rabbit's Head"
               }
             }
-          ],
-          "condition": {
-            "type": "minecraft:all_of",
-            "terms": [
-              {
-                "type": "minecraft:all_of",
-                "terms": []
-              }
-            ]
-          }
+          ]
         }
       ],
       "modifier": [
@@ -132,10 +123,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -177,10 +164,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -222,10 +205,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -267,10 +246,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -312,10 +287,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -357,10 +328,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -402,10 +369,6 @@
                       }
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }

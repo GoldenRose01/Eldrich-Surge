@@ -20,15 +20,6 @@
               "children": [
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -119,15 +110,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -218,15 +200,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -317,15 +290,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -416,15 +380,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -515,15 +470,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -614,15 +560,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -713,15 +650,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -812,15 +740,6 @@
                 },
                 {
                   "type": "alternatives",
-                  "condition": {
-                    "type": "minecraft:all_of",
-                    "terms": [
-                      {
-                        "type": "minecraft:all_of",
-                        "terms": []
-                      }
-                    ]
-                  },
                   "children": [
                     {
                       "type": "item",
@@ -913,15 +832,6 @@
             },
             {
               "type": "alternatives",
-              "condition": {
-                "type": "minecraft:all_of",
-                "terms": [
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
-                  }
-                ]
-              },
               "children": [
                 {
                   "type": "item",

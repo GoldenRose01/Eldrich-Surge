@@ -122,10 +122,6 @@
         "terms": [
           {
             "type": "killed_by_player"
-          },
-          {
-            "type": "minecraft:all_of",
-            "terms": []
           }
         ]
       }

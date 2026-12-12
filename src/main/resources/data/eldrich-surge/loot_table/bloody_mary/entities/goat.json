@@ -50,10 +50,6 @@
                       "nbt": "{IsScreamingGoat:0b}"
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
@@ -93,10 +89,6 @@
                       "nbt": "{IsScreamingGoat:1b}"
                     },
                     "entity": "this"
-                  },
-                  {
-                    "type": "minecraft:all_of",
-                    "terms": []
                   }
                 ]
               }
