@@ -6,7 +6,7 @@
 	"description": "A data-driven overhaul of Minecraft enchantment progression and combat logic.",
 	"authors": ["Golden"],
 	"contact": {
-		"sources": "https://github.com/Golden/Eldrich-Surge"
+		"sources": "https://github.com/GoldenRose01/Eldrich-Surge"
 	},
 	"license": "MIT",
 	"icon": "assets/eldrich-surge/icon.png",
